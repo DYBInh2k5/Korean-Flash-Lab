@@ -1,0 +1,24 @@
+{
+  "name": "korean-flashcard-app",
+  "version": "1.0.0",
+  "description": "Korean vocabulary app with flashcards, SRS, quiz, stats, and streak tracking",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "korean",
+    "flashcard",
+    "srs",
+    "quiz",
+    "vocabulary"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.8.1",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

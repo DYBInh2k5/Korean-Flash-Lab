@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Korean Flash Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="bg-shape bg-shape-a"></div>
+    <div class="bg-shape bg-shape-b"></div>
+
+    <header class="hero">
+      <h1>Korean Flash Lab</h1>
+      <p>Hoc tu vung tieng Han voi SRS, quiz va thong ke tien do.</p>
+      <div id="userBadge" class="user-badge hidden"></div>
+    </header>
+
+    <main class="layout">
+      <section id="authSection" class="card">
+        <h2>Dang nhap / Dang ky</h2>
+        <form id="authForm" class="form-grid">
+          <label>
+            Ten dang nhap
+            <input id="username" type="text" required />
+          </label>
+          <label>
+            Mat khau
+            <input id="password" type="password" minlength="6" required />
+          </label>
+          <div class="actions">
+            <button type="button" id="loginBtn">Dang nhap</button>
+            <button type="button" id="registerBtn">Dang ky</button>
+          </div>
+        </form>
+      </section>
+
+      <section id="appSection" class="hidden">
+        <div class="grid-two">
+          <article class="card">
+            <h2>Bo the cua ban</h2>
+            <form id="deckForm" class="form-grid compact">
+              <label>
+                Ten bo the
+                <input id="deckName" type="text" placeholder="Vi du: Tu vung TOPIK 1" required />
+              </label>
+              <label>
+                Mo ta
+                <input id="deckDesc" type="text" placeholder="Mo ta ngan" />
+              </label>
+              <button type="submit">Tao bo the</button>
+            </form>
+            <div id="deckList" class="list"></div>
+          </article>
+
+          <article class="card">
+            <h2>The tu vung</h2>
+            <form id="cardForm" class="form-grid compact">
+              <label>
+                Deck
+                <select id="cardDeck" required></select>
+              </label>
+              <label>
+                Mat truoc
+                <input id="cardFront" type="text" placeholder="Romanization hoac tu Han" required />
+              </label>
+              <label>
+                Mat sau
+                <input id="cardBack" type="text" placeholder="Nghia tieng Viet" required />
+              </label>
+              <label>
+                Vi du (goi y: Hangul)
+                <input id="cardExample" type="text" placeholder="안녕하세요" />
+              </label>
+              <label>
+                Ghi chu
+                <input id="cardNotes" type="text" placeholder="Nhom chu de, meo nho" />
+              </label>
+              <button type="submit">Them the</button>
+            </form>
+            <div class="form-grid compact">
+              <label>
+                Import CSV (cot bat buoc: front, back; tuy chon: example, notes)
+                <input id="importCsvFile" type="file" accept=".csv,text/csv" />
+              </label>
+              <div id="csvDropZone" class="drop-zone">Keo tha file CSV vao day hoac bam chon file</div>
+              <button id="importCsvBtn" class="secondary" type="button">Import tu CSV</button>
+            </div>
+            <div id="cardList" class="list"></div>
+          </article>
+        </div>
+
+        <div class="grid-two">
+          <article class="card">
+            <h2>On tap SRS</h2>
+            <div class="inline-controls">
+              <label>
+                Loc theo deck
+                <select id="reviewDeck"></select>
+              </label>
+              <button id="loadReviewBtn">Tai the den han</button>
+            </div>
+            <div id="reviewCard" class="review-box">Bam "Tai the den han" de bat dau.</div>
+            <div class="rating-grid">
+              <button class="rate-btn" data-rate="0">0 - Quen het</button>
+              <button class="rate-btn" data-rate="1">1 - Rat kho</button>
+              <button class="rate-btn" data-rate="2">2 - Nho mo ho</button>
+              <button class="rate-btn" data-rate="3">3 - Nho duoc</button>
+              <button class="rate-btn" data-rate="4">4 - De</button>
+              <button class="rate-btn" data-rate="5">5 - Rat de</button>
+            </div>
+          </article>
+
+          <article class="card">
+            <h2>Quiz nhanh</h2>
+            <div class="inline-controls">
+              <label>
+                Deck
+                <select id="quizDeck"></select>
+              </label>
+              <label>
+                Che do
+                <select id="quizMode">
+                  <option value="mcq">Trac nghiem 4 dap an</option>
+                  <option value="typing">Go dap an</option>
+                </select>
+              </label>
+              <button id="startQuizBtn">Bat dau quiz</button>
+            </div>
+            <div id="quizBox" class="quiz-box">Chua co cau hoi.</div>
+          </article>
+        </div>
+
+        <article class="card">
+          <h2>Settings</h2>
+          <div class="inline-controls">
+            <label>
+              Deck mac dinh
+              <select id="defaultDeckSetting">
+                <option value="">Khong co</option>
+              </select>
+            </label>
+            <label>
+              So ngay thong ke mac dinh
+              <select id="defaultTrendDaysSetting">
+                <option value="7">7</option>
+                <option value="14">14</option>
+                <option value="30">30</option>
+              </select>
+            </label>
+            <label>
+              Quiz mode mac dinh
+              <select id="defaultQuizModeSetting">
+                <option value="mcq">Trac nghiem</option>
+                <option value="typing">Go dap an</option>
+              </select>
+            </label>
+          </div>
+          <div class="actions">
+            <button id="saveSettingsBtn" class="secondary">Luu settings</button>
+            <button id="resetSettingsBtn" type="button">Reset settings</button>
+          </div>
+        </article>
+
+        <article class="card">
+          <h2>Thong ke hoc tap</h2>
+          <div id="statsGrid" class="stats-grid"></div>
+          <div class="inline-controls">
+            <label>
+              Lich su quiz
+              <select id="trendDays">
+                <option value="7">7 ngay</option>
+                <option value="14" selected>14 ngay</option>
+                <option value="30">30 ngay</option>
+              </select>
+            </label>
+            <label>
+              Deck cho bao cao CSV
+              <select id="reportDeck">
+                <option value="">Tat ca</option>
+              </select>
+            </label>
+          </div>
+          <div id="quizTrendSummary" class="trend-summary"></div>
+          <div id="quizTrend" class="quiz-trend"></div>
+          <h3>Tu vung kho nhat</h3>
+          <div id="hardestList" class="list"></div>
+          <div class="actions">
+            <button id="exportWeeklyBtn" class="secondary">Xuat bao cao tuan CSV</button>
+            <button id="exportWeeklyJsonBtn" class="secondary">Xuat bao cao tuan JSON</button>
+          </div>
+          <button id="refreshStatsBtn">Cap nhat thong ke</button>
+        </article>
+
+        <div class="logout-wrap">
+          <button id="logoutBtn" class="danger">Dang xuat</button>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

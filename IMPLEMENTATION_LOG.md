@@ -1,0 +1,36 @@
+# Implementation Log
+
+## 2026-03-29
+- Khoi tao project Node.js + Express.
+- Tao schema SQLite cho users, decks, cards, review_logs, quiz_results.
+- Xay API auth, deck/card CRUD, review SRS, quiz, stats.
+- Trien khai streak hoc theo ngay.
+- Tao giao dien web cho:
+  - Dang nhap/Dang ky
+  - Quan ly bo the va the
+  - On tap SRS voi rating 0..5
+  - Quiz 4 lua chon
+  - Bang thong ke
+- Seed bo tu vung tieng Han co ban cho user moi.
+- Hoan tat huong dan chay app.
+- Mo rong quiz them che do go dap an.
+- Bo sung TTS tieng Han (ko-KR) trong review, quiz va danh sach the.
+- Luu mode quiz vao bang quiz_results de theo doi ket qua ro hon.
+- Them API thong ke lich su quiz theo ngay/mode de phuc vu dashboard.
+- Them bieu do 14 ngay trong giao dien thong ke.
+- Cai thien cham quiz typing de xu ly dau cau, khoang trang va typo nho.
+- Them bo loc 7/14/30 ngay cho bieu do lich su.
+- Them summary diem trung binh cho MCQ va Typing theo khoang ngay dang loc.
+- Them API + bang "Tu vung kho nhat" de uu tien review.
+- Them thao tac "On ngay" tu danh sach tu kho de nhay vao man review.
+- Them nhan mau do kho cho tung the trong danh sach tu kho.
+- Them endpoint xuat bao cao CSV tuan va nut tai tren giao dien.
+- Them loc deck cho xuat bao cao CSV.
+- Bo sung thong tin "lan on gan nhat" trong danh sach tu kho va bao cao.
+- Them import CSV hang loat vao bo the.
+- Them keo-tha file CSV de import nhanh.
+- Them endpoint va nut xuat bao cao JSON.
+- Them mapping header CSV linh hoat bang aliases.
+- Them gioi han kich thuoc va so dong khi import CSV.
+- Them phan hoi chi tiet theo dong bi bo qua khi import.
+- Them khu Settings de luu default deck/thong ke/quiz mode.
