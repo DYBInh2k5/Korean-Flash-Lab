@@ -79,6 +79,20 @@ git push -u origin main
 
 Xem checklist chi tiet tai `GITHUB_UPLOAD_CHECKLIST.md`.
 
+## CI/CD
+- GitHub Actions workflow tai `.github/workflows/ci.yml`.
+- Chay khi push/pull request vao `main`.
+- Kiem tra: `npm ci`, syntax check, smoke test startup.
+
+## Release
+- Release notes ban dau: `RELEASE_NOTES_v1.0.0.md`.
+- Co the tao git tag:
+
+```bash
+git tag -a v1.0.0 -m "Release v1.0.0"
+git push origin v1.0.0
+```
+
 ## Tai khoan mau
 Ban tu dang ky tren man hinh dau tien. Moi tai khoan moi se duoc seed 1 bo the tieng Han co ban.
 
